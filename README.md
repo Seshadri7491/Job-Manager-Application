@@ -55,18 +55,9 @@ npm install
 
 Create `backend/.env` with your MongoDB connection string and a private JWT secret:
 
-```env
-MONGO_URI=mongodb://127.0.0.1:27017/job-manager
-JWT_SECRET=replace-with-a-long-random-secret
-```
-
 For MongoDB Atlas, use your Atlas connection string for `MONGO_URI`. Keep `.env` files and real secrets out of GitHub.
 
 Create `frontend/.env`:
-
-```env
-VITE_BACKEND=http://localhost:3000
-```
 
 ## Run the application
 
