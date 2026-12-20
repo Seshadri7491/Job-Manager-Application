@@ -34,7 +34,7 @@ const Login = () => {
           <Link to="/">
             <img src={logo} height="72px" className="mt-4" />
           </Link>
-          <h1 className="mt-4 mb-3 fw-normal">Signup</h1>
+          <h1 className="mt-4 mb-3 fw-normal">Log in</h1>
           <input
             type="email"
             name="email"
