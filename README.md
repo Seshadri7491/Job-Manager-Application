@@ -55,7 +55,7 @@ npm install
 
 Create `backend/.env` with your MongoDB connection string and a private JWT secret:
 
-For MongoDB Atlas, use your Atlas connection string for `MONGO_URI`. Keep `.env` files and real secrets out of GitHub.
+For MongoDB Atlas, use your Atlas connection string.
 
 Create `frontend/.env`:
 
