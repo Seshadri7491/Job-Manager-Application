@@ -1,97 +1,174 @@
-# Job Manager
+# 💼 Job Manager
 
-Job Manager is a web application for tracking job applications. Create an account, sign in, add companies and positions, and keep each application’s status in one place.
+A full-stack job application tracking system built with React, Node.js, Express, and MongoDB.
 
-## Features
+Job Manager is a web application that helps users organize and manage their job search from a single dashboard. Users can create an account, add job applications, track their application status, and update or delete records as their job search progresses.
 
-- Create an account and sign in with email and password
-- Protected dashboard for signed-in users
-- Add job applications with company and position details
-- View applications and their status (`pending`, `interview`, or `declined`)
-- Edit and delete job records
-- User-specific records: each account can access its own jobs
+## 🌐 Live Demo
 
-## Technologies
+**Deployment:** https://job-manager-application-frontend.vercel.app/
 
-- **Frontend:** React, React Router, Axios, Bootstrap, Vite
-- **Backend:** Node.js, Express, Mongoose
-- **Database:** MongoDB
-- **Authentication:** JSON Web Tokens (JWT), bcryptjs password hashing
+## ✨ Features
 
-## Application architecture
+- **User Authentication:** Register and log in using JWT authentication.
+- **Add Applications:** Save company names and job positions.
+- **Track Application Status:** Monitor applications using three statuses.
+  - Pending
+  - Interview
+  - Declined
+- **Update Applications:** Edit existing application details and statuses.
+- **Delete Applications:** Remove applications that are no longer needed.
+- **Personal Dashboard:** Manage your own job application records.
+- **Protected API Routes:** Job application endpoints require authentication.
 
-The project has separate `frontend` and `backend` applications. The React frontend calls the Express JSON API. The API connects to MongoDB through Mongoose. Registration and login issue JWTs; the frontend sends the token with protected job requests. Job records are associated with their creating user.
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+| --- | --- |
+| Frontend | React, React Router, Bootstrap |
+| Build Tool | Vite |
+| HTTP Client | Axios |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+
+## 📁 Project Structure
 
 ```text
-Browser (React + Vite)
-        │ HTTP / JSON, JWT
-        ▼
-Express API (Node.js)
-   ├── /api/v1/auth
-   └── /api/v1/jobs (authenticated)
-        │ Mongoose
-        ▼
-     MongoDB
+Job-Manager/
+├── backend/
+│   ├── controllers/
+│   ├── db/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── index.js
+│   └── .env
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── utils/
+│   │   └── router.jsx
+│   └── .env
+└── README.md
 ```
 
-## Requirements
+## ⚙️ Getting Started
 
-- Node.js and npm
-- MongoDB, either local or hosted
+Follow these instructions to run the project locally.
 
-## Setup and installation
+### Prerequisites
 
-Clone the repository and install each app’s dependencies:
+- Node.js
+- npm (included with Node.js)
+- MongoDB or a MongoDB Atlas database
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-git clone <your-public-repository-url>
-cd <repository-folder>
+git clone <repository-url>
+cd Job-Manager
+```
 
+### 2. Install Dependencies
+
+```bash
 cd backend
 npm install
+
 cd ../frontend
 npm install
 ```
 
-Create `backend/.env` with your MongoDB connection string and a private JWT secret:
+### 3. Configure Environment Variables
 
-For MongoDB Atlas, use your Atlas connection string.
+Create a `.env` file inside the `backend` directory.
 
-Create `frontend/.env`:
+```dotenv
+MONGO_URI=<mongodb_connection_string>
+JWT_SECRET=<secure_secret_key>
+```
 
-## Run the application
+Create another `.env` file inside the `frontend` directory.
 
-Open two terminals from the repository folder.
+```dotenv
+VITE_BACKEND=http://localhost:3000
+```
 
-Terminal 1, start the backend:
+### 4. Run the Application
+
+Open two terminals from the project root.
+
+**Backend**
 
 ```bash
 cd backend
 npm run dev
 ```
 
-The API listens on `http://localhost:3000`.
-
-Terminal 2, start the frontend:
+**Frontend**
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`). Register an account, then use the dashboard to manage job applications.
+Once both servers are running, open the URL displayed by Vite in your browser.
 
-### Register page
+| Service | Default URL |
+| --- | --- |
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:3000 |
 
+## 🔗 API Endpoints
 
-<img width="1920" height="895" alt="Screenshot 2026-12-20 175608" src="https://github.com/user-attachments/assets/d1782735-0fec-4aba-aa92-54f398682e14" />
+All API endpoints are prefixed with `/api/v1`.
 
+### Authentication Routes
 
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | `/auth/register` | Register a new user |
+| POST | `/auth/login` | Authenticate an existing user |
 
-### Login page
+### Job Application Routes
 
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/jobs` | Retrieve job applications |
+| POST | `/jobs` | Create a new application |
+| GET | `/jobs/:id` | Retrieve a specific application |
+| PATCH | `/jobs/:id` | Update an application |
+| DELETE | `/jobs/:id` | Delete an application |
 
-<img width="1921" height="896" alt="Screenshot 2026-12-20 175925" src="https://github.com/user-attachments/assets/085382d3-3617-4f6e-ac75-9954b4aa1815" />
+**Note:** Job application routes require authentication. Users must be logged in to access their application records.
 
+## 🏗️ How It Works
 
+1. Users create an account or log in.
+2. The backend authenticates users using JWT.
+3. Authenticated users can add job application details.
+4. The Express API processes requests and communicates with MongoDB through Mongoose.
+5. Users can view, update, and delete their job applications through the dashboard.
 
+## 🔒 Security
+
+- Passwords are hashed using bcryptjs.
+- JWT is used for user authentication.
+- Protected routes restrict access to authenticated users.
+- Environment variables are used to store sensitive configuration.
+
+## 🚀 Future Improvements
+
+- [ ] Add application deadlines and reminders.
+- [ ] Add search and filtering options.
+- [ ] Add application statistics and analytics.
+- [ ] Add pagination for large application lists.
+- [ ] Add deployment and a live demo.
+- [ ] Improve the dashboard with additional visualizations.
+
+## 📄 License
+
+This project is licensed under the ISC License.
