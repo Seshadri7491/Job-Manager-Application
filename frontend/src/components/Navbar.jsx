@@ -17,20 +17,20 @@ const Navbar = () => {
           <span className="navbar-toggler-icon"></span>
         </button>
         <div
-          className="collapse navbar-collapse justify-content-md-end gap-md-2"
+          className="navbar-collapse justify-content-md-end gap-md-2"
           id="navbarNav"
         >
           <Link
             to="/signup"
-            className="btn btn-lg btn-primary d-block mt-4 mb-3 mt-md-0"
+            className="btn btn-lg btn-primary d-block my-2 mt-md-0"
           >
-            Signup
+            Sign up
           </Link>
           <Link
-            to="login"
-            className="btn btn-lg btn-outline-light d-block mb-4 mt-md-0"
+            to="/login"
+            className="btn btn-lg btn-outline-light d-block my-2 mt-md-0"
           >
-            Login
+            Log in
           </Link>
         </div>
       </div>

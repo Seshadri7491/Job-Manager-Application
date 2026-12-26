@@ -67,9 +67,9 @@ const UpdateTask = () => {
             required
           />
           <select name="status" className="form-control">
-            <option value="pending">pending</option>
-            <option value="interview">interview</option>
-            <option value="declined">declined</option>
+            <option value="pending">Pending</option>
+            <option value="interview">Interview</option>
+            <option value="declined">Declined</option>
           </select>
           <div className="mt-4">
             <button type="submit" className="btn btn-dark w-100 btn-lg mb-2">
@@ -88,4 +88,5 @@ const UpdateTask = () => {
     </>
   );
 };
+
 export default UpdateTask;

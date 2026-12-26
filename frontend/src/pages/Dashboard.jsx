@@ -14,6 +14,7 @@ const Dashboard = () => {
     const data = new FormData(form);
     const dataObj = Object.fromEntries(data);
     form.reset();
+
     try {
       const res = await axiosInstance.post("/jobs", dataObj);
       const newJobs = [...jobs, res.data.job];
@@ -27,6 +28,7 @@ const Dashboard = () => {
     localStorage.removeItem("token");
     navigate("/");
   };
+
   useEffect(() => {
     const getJobs = async () => {
       try {
@@ -84,4 +86,5 @@ const Dashboard = () => {
     </>
   );
 };
+
 export default Dashboard;

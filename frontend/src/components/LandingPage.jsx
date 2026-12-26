@@ -9,10 +9,9 @@ const LandingPage = () => {
           <img
             src={board}
             alt="Job application board"
-            className="img-fluid w-5"
+            className="img-fluid w-100"
           />
         </div>
-
         <div className="col-12 col-md-6 col-lg-5">
           <h1 className="display-3 text-center text-md-start">Job Manager</h1>
           <p className="mt-4">

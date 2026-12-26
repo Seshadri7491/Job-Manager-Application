@@ -11,9 +11,10 @@ const Login = () => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const dataObj = Object.fromEntries(data);
+
     try {
       const res = await axios.post(
-        "${import.meta.env.VITE_BACKEND}/api/v1/auth/login",
+        `${import.meta.env.VITE_BACKEND}/api/v1/auth/login`,
         dataObj,
       );
       setError(false);
@@ -24,6 +25,7 @@ const Login = () => {
       setError(true);
     }
   };
+
   return (
     <>
       <div className="text-center mt-5">

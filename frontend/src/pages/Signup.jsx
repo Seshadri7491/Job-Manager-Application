@@ -13,7 +13,7 @@ const Signup = () => {
     const dataObj = Object.fromEntries(data);
     try {
       const res = await axios.post(
-        "${import.meta.env.VITE_BACKEND}/api/v1/auth/register",
+        `${import.meta.env.VITE_BACKEND}/api/v1/auth/register`,
         dataObj,
       );
       setError(false);
@@ -24,6 +24,7 @@ const Signup = () => {
       setError(true);
     }
   };
+
   return (
     <>
       <div className="text-center mt-5">
@@ -61,7 +62,7 @@ const Signup = () => {
           />
           <div className="mt-4">
             <button type="submit" className="btn btn-lg btn-primary w-100">
-              Signup
+              Sign up
             </button>
             <p className="mt-4">
               Already have an account? <Link to="/login">Log in</Link>

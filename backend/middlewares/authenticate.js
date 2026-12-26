@@ -6,6 +6,7 @@ const authenticate = (req, res, next) => {
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     throw new UnauthenticatedError("Authentication Failed.");
   }
+
   const token = authHeader.split(" ")[1];
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -15,4 +16,5 @@ const authenticate = (req, res, next) => {
     throw new UnauthenticatedError("Authentication Failed");
   }
 };
+
 module.exports = authenticate;

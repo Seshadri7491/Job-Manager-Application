@@ -1,4 +1,5 @@
 import NotFound from "./NotFound";
+
 const ProtectedRoutes = ({ children }) => {
   const token = localStorage.getItem("token");
   if (!token) {
@@ -6,4 +7,5 @@ const ProtectedRoutes = ({ children }) => {
   }
   return children;
 };
+
 export default ProtectedRoutes;
