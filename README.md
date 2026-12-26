@@ -168,7 +168,3 @@ All API endpoints are prefixed with `/api/v1`.
 - [ ] Add pagination for large application lists.
 - [ ] Add deployment and a live demo.
 - [ ] Improve the dashboard with additional visualizations.
-
-## 📄 License
-
-This project is licensed under the ISC License.
