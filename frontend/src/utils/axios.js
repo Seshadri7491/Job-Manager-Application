@@ -1,5 +1,5 @@
 import axios from "axios";
-console.log("Backend:", import.meta.env.VITE_BACKEND);
+
 const axiosInstance = axios.create({
   baseURL: `${import.meta.env.VITE_BACKEND}/api/v1`,
 });
