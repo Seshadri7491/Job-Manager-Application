@@ -6,7 +6,7 @@ Job Manager is a web application that helps users organize and manage their job 
 
 ## 🌐 Live Demo
 
-**Deployment:** https://job-manager-application-frontend.vercel.app/
+**Deployment:** https://job-manager-application.vercel.app/
 
 ## ✨ Features
 
